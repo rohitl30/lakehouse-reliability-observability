@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+exports/gold/*.parquet
+exports/gold/*.csv
+spark-warehouse/
+derby.log
+metastore_db/
+.DS_Store

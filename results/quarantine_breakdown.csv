@@ -1,0 +1,15 @@
+mode,domain,failed_pillar,quarantined_rows,quarantined_amount
+batch_medallion_dq,orders,Integrity,144,181362.08
+batch_medallion_dq,orders,Accuracy,300,22990319.89
+batch_medallion_dq,orders,Completeness,240,306509.85
+batch_medallion_dq,payments,Accuracy,242,22924444.85
+batch_medallion_dq,payments,Integrity,481,601086.45
+batch_medallion_dq,payments,Completeness,96,124560.01
+batch_medallion_dq,payments,Reconciliation,176,227912.52
+realtime_microbatch_streaming,orders,Integrity,144,181362.08
+realtime_microbatch_streaming,orders,Completeness,240,306509.85
+realtime_microbatch_streaming,orders,Accuracy,300,22990319.89
+realtime_microbatch_streaming,payments,Integrity,499,625358.61
+realtime_microbatch_streaming,payments,Accuracy,242,22924444.85
+realtime_microbatch_streaming,payments,Completeness,96,124560.01
+realtime_microbatch_streaming,payments,Reconciliation,176,227912.52

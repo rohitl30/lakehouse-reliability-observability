@@ -1,0 +1,53 @@
+-- Power BI DAX Measures for Lakehouse Reliability & Executive Revenue Dashboard
+
+Overall Reliability Score (%) =
+AVERAGEX(
+    VALUES(obs_reliability_matrix[pillar]),
+    CALCULATE(AVERAGE(obs_reliability_matrix[score_pct]))
+)
+
+Freshness SLA Compliance (%) =
+CALCULATE(
+    AVERAGE(obs_reliability_matrix[score_pct]),
+    obs_reliability_matrix[pillar] = "Freshness"
+)
+
+Zero Raw PII Compliance =
+IF(
+    CALCULATE(
+        MIN(obs_reliability_matrix[score_pct]),
+        obs_reliability_matrix[pillar] = "Privacy"
+    ) = 100,
+    "COMPLIANT (0 Leaks)",
+    "NON-COMPLIANT"
+)
+
+Net Revenue (USD) =
+CALCULATE(
+    SUM(fact_orders[order_amount]),
+    fact_orders[order_status] IN {"COMPLETED", "PENDING"}
+)
+
+Settled Payment Volume (USD) =
+CALCULATE(
+    SUM(fact_payments[settled_amount]),
+    fact_payments[payment_status] = "SETTLED"
+)
+
+Reconciliation Row Variance =
+SUM(obs_reconciliation_ledger[row_variance])
+
+Reconciliation Variance ($) =
+SUM(obs_reconciliation_ledger[amount_variance])
+
+Quarantined Events =
+COUNTROWS(quarantine_events)
+
+Quarantine Rate (%) =
+VAR TotalSourceRows =
+    CALCULATE(
+        SUM(obs_reconciliation_ledger[source_rows]),
+        obs_reconciliation_ledger[mode] = "batch_medallion_dq"
+    )
+RETURN
+DIVIDE([Quarantined Events], TotalSourceRows, 0) * 100

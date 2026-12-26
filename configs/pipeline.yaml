@@ -1,0 +1,33 @@
+generator:
+  seed: 42
+  num_customers: 2000
+  num_merchants: 250
+  num_orders: 12000
+  num_payments: 12000
+  fault_rates:
+    null_required_id: 0.012
+    missing_timestamp: 0.008
+    out_of_range_amount: 0.015
+    invalid_currency_or_status: 0.010
+    duplicate_retry: 0.025
+    late_arriving_event: 0.030
+    orphan_foreign_key: 0.012
+    payment_settlement_mismatch: 0.015
+
+spark:
+  app_name: "lakehouse-reliability-observability"
+  master: "local[*]"
+  shuffle_partitions: 4
+  driver_memory: "2g"
+
+sla:
+  batch_freshness_threshold_seconds: 300.0
+  realtime_freshness_threshold_seconds: 60.0
+  min_pillar_score: 95.0
+  circuit_breaker_min_completeness: 90.0
+  microbatch_count: 6
+
+paths:
+  exports_dir: "exports/gold"
+  results_dir: "results"
+  charts_dir: "docs/assets"

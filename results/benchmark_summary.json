@@ -1,0 +1,495 @@
+{
+  "dataset_counts": {
+    "customers": 2000,
+    "merchants": 250,
+    "orders": 12300,
+    "payments": 12000,
+    "total_records": 26550
+  },
+  "modes": [
+    {
+      "mode": "batch_unvalidated",
+      "run_id": "RUN-E3439ACC",
+      "total_bronze_records": 26550,
+      "gold_orders": 12300,
+      "gold_payments": 12000,
+      "quarantined_events": 0,
+      "quarantine_rate_pct": 0.0,
+      "duration_seconds": 21.533,
+      "throughput_rec_per_sec": 1233.01,
+      "processing_latency_p50_ms": 21532.63,
+      "processing_latency_p95_ms": 21532.63,
+      "freshness_lag_p50_sec": 4345.53,
+      "freshness_lag_p95_sec": 5962.53,
+      "freshness_sla_pct": 0.0,
+      "overall_reliability_score": 65.39,
+      "sla_passed": false,
+      "circuit_breaker_tripped": false
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "run_id": "RUN-AD505558",
+      "total_bronze_records": 26550,
+      "gold_orders": 11316,
+      "gold_payments": 11005,
+      "quarantined_events": 1679,
+      "quarantine_rate_pct": 6.91,
+      "duration_seconds": 20.474,
+      "throughput_rec_per_sec": 1296.77,
+      "processing_latency_p50_ms": 20473.98,
+      "processing_latency_p95_ms": 20473.98,
+      "freshness_lag_p50_sec": 4344.47,
+      "freshness_lag_p95_sec": 5961.47,
+      "freshness_sla_pct": 0.0,
+      "overall_reliability_score": 83.33,
+      "sla_passed": false,
+      "circuit_breaker_tripped": false
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "run_id": "RUN-27A76A7C",
+      "total_bronze_records": 26550,
+      "gold_orders": 11316,
+      "gold_payments": 10987,
+      "quarantined_events": 1697,
+      "quarantine_rate_pct": 6.98,
+      "duration_seconds": 187.101,
+      "throughput_rec_per_sec": 141.9,
+      "processing_latency_p50_ms": 33071.28,
+      "processing_latency_p95_ms": 33406.33,
+      "freshness_lag_p50_sec": 34.18,
+      "freshness_lag_p95_sec": 35.18,
+      "freshness_sla_pct": 97.05,
+      "overall_reliability_score": 99.51,
+      "sla_passed": true,
+      "circuit_breaker_tripped": false
+    }
+  ],
+  "reliability_matrix": [
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Completeness",
+      "score_pct": 98.62,
+      "passed_records": 23964,
+      "total_records": 24300,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "23964/24300 Gold records have non-null PK/FK/timestamps"
+    },
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Freshness",
+      "score_pct": 0.0,
+      "passed_records": 0,
+      "total_records": 24300,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": false,
+      "details": "P50 lag=4345.53s, P95 lag=5962.53s"
+    },
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Accuracy",
+      "score_pct": 97.77,
+      "passed_records": 23758,
+      "total_records": 24300,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "23758/24300 Gold records pass range & enum contracts"
+    },
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Privacy",
+      "score_pct": 0.0,
+      "passed_records": 0,
+      "total_records": 26300,
+      "sla_threshold_pct": 100.0,
+      "sla_passed": false,
+      "details": "zero_raw_pii_in_silver=False, raw_pii_leaks=42600"
+    },
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Integrity",
+      "score_pct": 96.7,
+      "passed_records": 23499,
+      "total_records": 24300,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "PK duplicates=369, valid FK joins=23868/24300"
+    },
+    {
+      "mode": "batch_unvalidated",
+      "pillar": "Reconciliation",
+      "score_pct": 99.25,
+      "passed_records": 24300,
+      "total_records": 24300,
+      "sla_threshold_pct": 99.9,
+      "sla_passed": false,
+      "details": "Mode=batch_unvalidated row & financial parity=99.25%"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Completeness",
+      "score_pct": 100.0,
+      "passed_records": 22321,
+      "total_records": 22321,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "22321/22321 Gold records have non-null PK/FK/timestamps"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Freshness",
+      "score_pct": 0.0,
+      "passed_records": 0,
+      "total_records": 22321,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": false,
+      "details": "P50 lag=4344.47s, P95 lag=5961.47s"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Accuracy",
+      "score_pct": 100.0,
+      "passed_records": 22321,
+      "total_records": 22321,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "22321/22321 Gold records pass range & enum contracts"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Privacy",
+      "score_pct": 100.0,
+      "passed_records": 24321,
+      "total_records": 24321,
+      "sla_threshold_pct": 100.0,
+      "sla_passed": true,
+      "details": "zero_raw_pii_in_silver=True, raw_pii_leaks=0"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Integrity",
+      "score_pct": 100.0,
+      "passed_records": 22321,
+      "total_records": 22321,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "PK duplicates=0, valid FK joins=22321/22321"
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "pillar": "Reconciliation",
+      "score_pct": 100.0,
+      "passed_records": 22321,
+      "total_records": 22321,
+      "sla_threshold_pct": 99.9,
+      "sla_passed": true,
+      "details": "Mode=batch_medallion_dq row & financial parity=100.00%"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Completeness",
+      "score_pct": 100.0,
+      "passed_records": 22303,
+      "total_records": 22303,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "22303/22303 Gold records have non-null PK/FK/timestamps"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Freshness",
+      "score_pct": 97.05,
+      "passed_records": 21645,
+      "total_records": 22303,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "P50 lag=34.18s, P95 lag=35.18s"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Accuracy",
+      "score_pct": 100.0,
+      "passed_records": 22303,
+      "total_records": 22303,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "22303/22303 Gold records pass range & enum contracts"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Privacy",
+      "score_pct": 100.0,
+      "passed_records": 24303,
+      "total_records": 24303,
+      "sla_threshold_pct": 100.0,
+      "sla_passed": true,
+      "details": "zero_raw_pii_in_silver=True, raw_pii_leaks=0"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Integrity",
+      "score_pct": 100.0,
+      "passed_records": 22303,
+      "total_records": 22303,
+      "sla_threshold_pct": 95.0,
+      "sla_passed": true,
+      "details": "PK duplicates=0, valid FK joins=22303/22303"
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "pillar": "Reconciliation",
+      "score_pct": 100.0,
+      "passed_records": 22303,
+      "total_records": 22303,
+      "sla_threshold_pct": 99.9,
+      "sla_passed": true,
+      "details": "Mode=realtime_microbatch_streaming row & financial parity=100.00%"
+    }
+  ],
+  "reconciliation_ledger": [
+    {
+      "mode": "batch_unvalidated",
+      "domain": "orders",
+      "source_rows": 12300,
+      "gold_rows": 12300,
+      "quarantine_rows": 0,
+      "deduped_rows": 0,
+      "row_variance": 0,
+      "source_amount": 37838253.37,
+      "gold_amount": 37838253.37,
+      "quarantine_amount": 0.0,
+      "deduped_amount": 0.0,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 0,
+      "settlement_drift_amount": 0.0,
+      "parity_pct": 100.0,
+      "is_reconciled": true
+    },
+    {
+      "mode": "batch_unvalidated",
+      "domain": "payments",
+      "source_rows": 12000,
+      "gold_rows": 12000,
+      "quarantine_rows": 0,
+      "deduped_rows": 0,
+      "row_variance": 0,
+      "source_amount": 37459316.93,
+      "gold_amount": 37459316.93,
+      "quarantine_amount": 0.0,
+      "deduped_amount": 0.0,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 180,
+      "settlement_drift_amount": 4035.81,
+      "parity_pct": 98.5,
+      "is_reconciled": false
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "orders",
+      "source_rows": 12300,
+      "gold_rows": 11316,
+      "quarantine_rows": 684,
+      "deduped_rows": 300,
+      "row_variance": 0,
+      "source_amount": 37838253.37,
+      "gold_amount": 13981125.11,
+      "quarantine_amount": 23478191.82,
+      "deduped_amount": 378936.44,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 0,
+      "settlement_drift_amount": 0.0,
+      "parity_pct": 100.0,
+      "is_reconciled": true
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "payments",
+      "source_rows": 12000,
+      "gold_rows": 11005,
+      "quarantine_rows": 995,
+      "deduped_rows": 0,
+      "row_variance": 0,
+      "source_amount": 37459316.93,
+      "gold_amount": 13581313.1,
+      "quarantine_amount": 23878003.83,
+      "deduped_amount": 0.0,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 0,
+      "settlement_drift_amount": 0.0,
+      "parity_pct": 100.0,
+      "is_reconciled": true
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "orders",
+      "source_rows": 12300,
+      "gold_rows": 11316,
+      "quarantine_rows": 684,
+      "deduped_rows": 300,
+      "row_variance": 0,
+      "source_amount": 37838253.37,
+      "gold_amount": 13981125.11,
+      "quarantine_amount": 23478191.82,
+      "deduped_amount": 378936.44,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 0,
+      "settlement_drift_amount": 0.0,
+      "parity_pct": 100.0,
+      "is_reconciled": true
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "payments",
+      "source_rows": 12000,
+      "gold_rows": 10987,
+      "quarantine_rows": 1013,
+      "deduped_rows": 0,
+      "row_variance": 0,
+      "source_amount": 37459316.93,
+      "gold_amount": 13557040.94,
+      "quarantine_amount": 23902275.99,
+      "deduped_amount": 0.0,
+      "amount_variance": 0.0,
+      "settlement_drift_rows": 0,
+      "settlement_drift_amount": 0.0,
+      "parity_pct": 100.0,
+      "is_reconciled": true
+    }
+  ],
+  "quarantine_breakdown": [
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "orders",
+      "failed_pillar": "Integrity",
+      "quarantined_rows": 144,
+      "quarantined_amount": 181362.08
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "orders",
+      "failed_pillar": "Accuracy",
+      "quarantined_rows": 300,
+      "quarantined_amount": 22990319.89
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "orders",
+      "failed_pillar": "Completeness",
+      "quarantined_rows": 240,
+      "quarantined_amount": 306509.85
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "payments",
+      "failed_pillar": "Accuracy",
+      "quarantined_rows": 242,
+      "quarantined_amount": 22924444.85
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "payments",
+      "failed_pillar": "Integrity",
+      "quarantined_rows": 481,
+      "quarantined_amount": 601086.45
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "payments",
+      "failed_pillar": "Completeness",
+      "quarantined_rows": 96,
+      "quarantined_amount": 124560.01
+    },
+    {
+      "mode": "batch_medallion_dq",
+      "domain": "payments",
+      "failed_pillar": "Reconciliation",
+      "quarantined_rows": 176,
+      "quarantined_amount": 227912.52
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "orders",
+      "failed_pillar": "Integrity",
+      "quarantined_rows": 144,
+      "quarantined_amount": 181362.08
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "orders",
+      "failed_pillar": "Completeness",
+      "quarantined_rows": 240,
+      "quarantined_amount": 306509.85
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "orders",
+      "failed_pillar": "Accuracy",
+      "quarantined_rows": 300,
+      "quarantined_amount": 22990319.89
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "payments",
+      "failed_pillar": "Integrity",
+      "quarantined_rows": 499,
+      "quarantined_amount": 625358.61
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "payments",
+      "failed_pillar": "Accuracy",
+      "quarantined_rows": 242,
+      "quarantined_amount": 22924444.85
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "payments",
+      "failed_pillar": "Completeness",
+      "quarantined_rows": 96,
+      "quarantined_amount": 124560.01
+    },
+    {
+      "mode": "realtime_microbatch_streaming",
+      "domain": "payments",
+      "failed_pillar": "Reconciliation",
+      "quarantined_rows": 176,
+      "quarantined_amount": 227912.52
+    }
+  ],
+  "pipeline_sla_runs": [
+    {
+      "run_id": "RUN-E3439ACC",
+      "mode": "batch_unvalidated",
+      "started_at": "2026-12-26T00:44:32.854898+00:00",
+      "finished_at": "2026-12-26T00:45:05.907929+00:00",
+      "status": "SUCCEEDED",
+      "circuit_breaker_tripped": false,
+      "sla_passed": false,
+      "overall_reliability_score": 65.39,
+      "duration_seconds": 33.054
+    },
+    {
+      "run_id": "RUN-AD505558",
+      "mode": "batch_medallion_dq",
+      "started_at": "2026-12-26T00:45:06.158039+00:00",
+      "finished_at": "2026-12-26T00:45:33.909501+00:00",
+      "status": "SUCCEEDED",
+      "circuit_breaker_tripped": false,
+      "sla_passed": false,
+      "overall_reliability_score": 83.33,
+      "duration_seconds": 27.751
+    },
+    {
+      "run_id": "RUN-27A76A7C",
+      "mode": "realtime_microbatch_streaming",
+      "started_at": "2026-12-26T00:45:35.301966+00:00",
+      "finished_at": "2026-12-26T00:49:09.825809+00:00",
+      "status": "SUCCEEDED",
+      "circuit_breaker_tripped": false,
+      "sla_passed": true,
+      "overall_reliability_score": 99.51,
+      "duration_seconds": 214.524
+    }
+  ]
+}

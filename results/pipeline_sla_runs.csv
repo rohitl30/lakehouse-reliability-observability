@@ -1,0 +1,4 @@
+run_id,mode,started_at,finished_at,status,circuit_breaker_tripped,sla_passed,overall_reliability_score,duration_seconds
+RUN-E3439ACC,batch_unvalidated,2026-12-26T00:44:32.854898+00:00,2026-12-26T00:45:05.907929+00:00,SUCCEEDED,False,False,65.39,33.054
+RUN-AD505558,batch_medallion_dq,2026-12-26T00:45:06.158039+00:00,2026-12-26T00:45:33.909501+00:00,SUCCEEDED,False,False,83.33,27.751
+RUN-27A76A7C,realtime_microbatch_streaming,2026-12-26T00:45:35.301966+00:00,2026-12-26T00:49:09.825809+00:00,SUCCEEDED,False,True,99.51,214.524

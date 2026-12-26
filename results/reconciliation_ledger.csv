@@ -1,0 +1,7 @@
+mode,domain,source_rows,gold_rows,quarantine_rows,deduped_rows,row_variance,source_amount,gold_amount,quarantine_amount,deduped_amount,amount_variance,settlement_drift_rows,settlement_drift_amount,parity_pct,is_reconciled
+batch_unvalidated,orders,12300,12300,0,0,0,37838253.37,37838253.37,0.0,0.0,0.0,0,0.0,100.0,True
+batch_unvalidated,payments,12000,12000,0,0,0,37459316.93,37459316.93,0.0,0.0,0.0,180,4035.81,98.5,False
+batch_medallion_dq,orders,12300,11316,684,300,0,37838253.37,13981125.11,23478191.82,378936.44,0.0,0,0.0,100.0,True
+batch_medallion_dq,payments,12000,11005,995,0,0,37459316.93,13581313.1,23878003.83,0.0,0.0,0,0.0,100.0,True
+realtime_microbatch_streaming,orders,12300,11316,684,300,0,37838253.37,13981125.11,23478191.82,378936.44,0.0,0,0.0,100.0,True
+realtime_microbatch_streaming,payments,12000,10987,1013,0,0,37459316.93,13557040.94,23902275.99,0.0,0.0,0,0.0,100.0,True

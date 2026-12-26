@@ -1,0 +1,19 @@
+mode,pillar,score_pct,passed_records,total_records,sla_threshold_pct,sla_passed,details
+batch_unvalidated,Completeness,98.62,23964,24300,95.0,True,23964/24300 Gold records have non-null PK/FK/timestamps
+batch_unvalidated,Freshness,0.0,0,24300,95.0,False,"P50 lag=4345.53s, P95 lag=5962.53s"
+batch_unvalidated,Accuracy,97.77,23758,24300,95.0,True,23758/24300 Gold records pass range & enum contracts
+batch_unvalidated,Privacy,0.0,0,26300,100.0,False,"zero_raw_pii_in_silver=False, raw_pii_leaks=42600"
+batch_unvalidated,Integrity,96.7,23499,24300,95.0,True,"PK duplicates=369, valid FK joins=23868/24300"
+batch_unvalidated,Reconciliation,99.25,24300,24300,99.9,False,Mode=batch_unvalidated row & financial parity=99.25%
+batch_medallion_dq,Completeness,100.0,22321,22321,95.0,True,22321/22321 Gold records have non-null PK/FK/timestamps
+batch_medallion_dq,Freshness,0.0,0,22321,95.0,False,"P50 lag=4344.47s, P95 lag=5961.47s"
+batch_medallion_dq,Accuracy,100.0,22321,22321,95.0,True,22321/22321 Gold records pass range & enum contracts
+batch_medallion_dq,Privacy,100.0,24321,24321,100.0,True,"zero_raw_pii_in_silver=True, raw_pii_leaks=0"
+batch_medallion_dq,Integrity,100.0,22321,22321,95.0,True,"PK duplicates=0, valid FK joins=22321/22321"
+batch_medallion_dq,Reconciliation,100.0,22321,22321,99.9,True,Mode=batch_medallion_dq row & financial parity=100.00%
+realtime_microbatch_streaming,Completeness,100.0,22303,22303,95.0,True,22303/22303 Gold records have non-null PK/FK/timestamps
+realtime_microbatch_streaming,Freshness,97.05,21645,22303,95.0,True,"P50 lag=34.18s, P95 lag=35.18s"
+realtime_microbatch_streaming,Accuracy,100.0,22303,22303,95.0,True,22303/22303 Gold records pass range & enum contracts
+realtime_microbatch_streaming,Privacy,100.0,24303,24303,100.0,True,"zero_raw_pii_in_silver=True, raw_pii_leaks=0"
+realtime_microbatch_streaming,Integrity,100.0,22303,22303,95.0,True,"PK duplicates=0, valid FK joins=22303/22303"
+realtime_microbatch_streaming,Reconciliation,100.0,22303,22303,99.9,True,Mode=realtime_microbatch_streaming row & financial parity=100.00%
